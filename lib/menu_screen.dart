@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'database_helper.dart';
 import 'plan_screen.dart';
+import 'plans_screen.dart';
 
-/// Menu screen: lists food items (add/edit/delete) and opens the order planner.
+/// Menu screen: lists food items (add/edit/delete), opens the order planner
+/// and the saved-plans screen.
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
 
@@ -97,6 +99,14 @@ class _MenuScreenState extends State<MenuScreen> {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const PlanScreen()),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.receipt_long),
+            tooltip: 'View order plans',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PlansScreen()),
             ),
           ),
         ],
