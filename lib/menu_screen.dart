@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'database_helper.dart';
+import 'plan_screen.dart';
 
-/// Menu screen: lists all food items and lets the user add, edit and delete them.
+/// Menu screen: lists food items (add/edit/delete) and opens the order planner.
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
 
@@ -23,7 +24,6 @@ class _MenuScreenState extends State<MenuScreen> {
     setState(() => _foods = foods);
   }
 
-  /// Opens a dialog to add a new food, or edit one when [food] is passed in.
   Future<void> _showFoodDialog({Map<String, dynamic>? food}) async {
     final isEdit = food != null;
     final nameController = TextEditingController(text: food?['name'] ?? '');
@@ -58,7 +58,6 @@ class _MenuScreenState extends State<MenuScreen> {
             onPressed: () async {
               final name = nameController.text.trim();
               final cost = double.tryParse(costController.text.trim());
-              // Validation: a name and a valid numeric cost are required.
               if (name.isEmpty || cost == null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
@@ -81,7 +80,6 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  /// Deletes a food item, then refreshes the list.
   Future<void> _deleteFood(Map<String, dynamic> food) async {
     await DatabaseHelper.instance.deleteFood(food['id']);
     _load();
@@ -90,7 +88,19 @@ class _MenuScreenState extends State<MenuScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('🍕 Slice & Co. Menu')),
+      appBar: AppBar(
+        title: const Text('🍕 Slice & Co. Menu'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add_shopping_cart),
+            tooltip: 'Plan an order',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PlanScreen()),
+            ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showFoodDialog(),
         child: const Icon(Icons.add),
